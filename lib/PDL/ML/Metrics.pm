@@ -183,6 +183,119 @@ regression error metrics, and vector cosine similarity.
 See C<examples/quickstart.pl> in the distribution for a runnable version of this
 tutorial.
 
+=head1 FUNCTIONS
+
+Nothing is exported by default. The true values come first in every function that
+compares them with predictions.
+
+=head2 accuracy
+
+=for ref
+
+Fraction of predictions that equal the true labels.
+
+=for usage
+
+    my $fraction = accuracy($y_true, $y_pred);
+
+=head2 precision_recall_f1
+
+=for ref
+
+Precision, recall, and F1 score for one class.
+
+=for usage
+
+    my ($precision, $recall, $f1) = precision_recall_f1($y_true, $y_pred, $label);
+
+C<$label> is the class that counts as positive, 1 by default. A score that would
+divide by zero is 0.
+
+=head2 confusion_matrix
+
+=for ref
+
+Count the predictions for each pair of predicted and true class.
+
+=for usage
+
+    my $counts = confusion_matrix($y_true, $y_pred, $num_classes);
+
+The labels are whole numbers from 0. Returns a C<long> ndarray of dimensions
+(predicted, true), so C<< $counts->at($p, $t) >> is how often class C<$t> was
+predicted as C<$p>. C<$num_classes> is found from the labels if it is not given.
+
+=head2 mse
+
+=for ref
+
+Mean squared error.
+
+=for usage
+
+    my $error = mse($y_true, $y_pred);
+
+=head2 rmse
+
+=for ref
+
+Square root of the mean squared error.
+
+=for usage
+
+    my $error = rmse($y_true, $y_pred);
+
+=head2 mae
+
+=for ref
+
+Mean absolute error.
+
+=for usage
+
+    my $error = mae($y_true, $y_pred);
+
+=head2 r2_score
+
+=for ref
+
+Coefficient of determination (R squared).
+
+=for usage
+
+    my $r2 = r2_score($y_true, $y_pred);
+
+1 is a perfect prediction. Returns 0 if all the true values are the same.
+
+=head2 cosine_similarity
+
+=for ref
+
+Cosine of the angle between vectors.
+
+=for usage
+
+    my $similarity = cosine_similarity($a, $b);
+
+The vectors are along the first dimension, and the others broadcast. Returns a
+Perl number for one pair of vectors, and otherwise an ndarray. The result for a
+vector of zeros is 0.
+
+=head2 roc_auc
+
+=for ref
+
+Area under the ROC curve, for two classes.
+
+=for usage
+
+    my $area = roc_auc($y_true, $y_score);
+
+A true label that is not 0 counts as positive, and higher scores should mean that
+the label is more likely to be positive. Returns 0 if there is only one class.
+The result depends on the order of the samples if a positive and a negative one
+have the same score.
+
 =head1 TYPES
 
 Operates on real numeric PDL ndarrays (C<float>, C<double>, and integer class
